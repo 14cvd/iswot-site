@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F5F2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="A SWOT analysis shared from iSWOT">
+<meta property="og:description" content="Strengths, weaknesses, opportunities and threats, side by side.">
+<title>iSWOT</title>
+<style>
+:root{--paper:#F6F5F2;--card:#FFFFFF;--ink:#121316;--ink2:#55575E;--ink3:#8A8C92;--line:#E4E2DC;--s:#23925A;--w:#D9472F;--o:#2C68DB;--t:#C27A00;
+--serif:"New York","Iowan Old Style",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px calc(40px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:28px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:var(--card)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.25;margin:40px 0 14px}
+h3{font-size:17px;line-height:1.3}
+.context{color:var(--ink2);margin:12px 0 0;font-size:17px}
+.meta{color:var(--ink3);font-size:14px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}h1{font-size:40px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.q{border-top:4px solid var(--c)}
+.q h3{color:var(--c);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+ul{margin:10px 0 0;padding:0 0 0 18px}
+li{margin:6px 0}
+li::marker{color:var(--ink3)}
+.empty{color:var(--ink3);margin:10px 0 0}
+.insight{display:flex;gap:18px;align-items:center}
+.ring{flex:none;width:96px;height:96px}
+.ring text{font:700 26px var(--sans);fill:var(--ink)}
+.label{font-family:var(--serif);font-size:20px;font-weight:700}
+.sub{color:var(--ink2);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.summary{margin:14px 0 0;font-size:17px}
+.tows h3{font-family:var(--sans);font-size:14px;color:var(--ink2)}
+.rec{margin-top:12px}
+.rec p,.step p{margin:6px 0 0;color:var(--ink2)}
+.tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--paper);color:var(--ink2)}
+.tag.high{background:#FBE7E3;color:#A3321F}
+.plan{list-style:none;margin:0;padding:18px 18px 2px}
+.step{position:relative;padding:0 0 18px 26px}
+.step::before{content:"";position:absolute;left:5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.step::after{content:"";position:absolute;left:9px;top:22px;bottom:0;width:1px;background:var(--line)}
+.step:last-child::after{display:none}
+.when{font-size:13px;font-weight:600;color:var(--ink3)}
+.foot{margin-top:48px;text-align:center}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;min-height:48px}
+.cta:focus-visible,.btn:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.made{margin-top:14px;font-size:13px;color:var(--ink3)}
+.state{text-align:center;padding:72px 0 24px}
+.state h1{font-size:26px}
+.state p{color:var(--ink2);margin:10px auto 0;max-width:420px}
+.btn{margin-top:20px;font:600 16px var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:12px 22px;cursor:pointer}
+.spin{width:28px;height:28px;margin:0 auto 16px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:r .9s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+[hidden]{display:none!important}
+</style>
+<script src="/s/config.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span>iSWOT</span><span id="kind" class="chip" hidden></span></div>
+  <section id="state" class="state" aria-live="polite"></section>
+  <article id="content" hidden></article>
+  <footer class="foot">
+    <a id="cta" class="cta" href="https://apps.apple.com/app/id0000000000" rel="noopener"></a>
+    <div id="made" class="made"></div>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var L = {
+    en: { swot: "SWOT analysis", strengths: "Strengths", weaknesses: "Weaknesses", opportunities: "Opportunities", threats: "Threats",
+      business: "Business", startup: "Startup", product: "Product", career: "Career", study: "Study", personal: "Personal",
+      by: "Shared by {name}", insight: "AI insight", score: "Strategic score", tows: "Strategies",
+      so: "Strengths × Opportunities", st: "Strengths × Threats", wo: "Weaknesses × Opportunities", wt: "Weaknesses × Threats",
+      recs: "Recommendations", plan: "Action plan", high: "High priority", medium: "Medium priority", low: "Low priority",
+      now: "Now", next: "Next", later: "Later", cta: "Make your own SWOT", made: "Made with iSWOT", loading: "Loading…",
+      goneT: "This link isn’t available", goneB: "This link was turned off by its owner.",
+      errT: "Couldn’t load this analysis", errB: "Check your connection and try again.", retry: "Try again" },
+    az: { swot: "SWOT təhlili", strengths: "Güclü tərəflər", weaknesses: "Zəif tərəflər", opportunities: "İmkanlar", threats: "Təhdidlər",
+      business: "Biznes", startup: "Startap", product: "Məhsul", career: "Karyera", study: "Təhsil", personal: "Şəxsi",
+      by: "Paylaşan: {name}", insight: "Süni intellekt təhlili", score: "Strateji bal", tows: "Strategiyalar",
+      so: "Güclü tərəflər × İmkanlar", st: "Güclü tərəflər × Təhdidlər", wo: "Zəif tərəflər × İmkanlar", wt: "Zəif tərəflər × Təhdidlər",
+      recs: "Tövsiyələr", plan: "Fəaliyyət planı", high: "Yüksək prioritet", medium: "Orta prioritet", low: "Aşağı prioritet",
+      now: "İndi", next: "Sonra", later: "Daha sonra", cta: "Öz SWOT təhlilini yarat", made: "iSWOT ilə hazırlanıb", loading: "Yüklənir…",
+      goneT: "Bu link əlçatan deyil", goneB: "Bu link sahibi tərəfindən söndürülüb.",
+      errT: "Təhlili yükləmək alınmadı", errB: "İnternet bağlantısını yoxlayın və yenidən cəhd edin.", retry: "Yenidən cəhd et" },
+    ru: { swot: "SWOT-анализ", strengths: "Сильные стороны", weaknesses: "Слабые стороны", opportunities: "Возможности", threats: "Угрозы",
+      business: "Бизнес", startup: "Стартап", product: "Продукт", career: "Карьера", study: "Учёба", personal: "Личное",
+      by: "Автор: {name}", insight: "Анализ ИИ", score: "Стратегическая оценка", tows: "Стратегии",
+      so: "Сильные стороны × Возможности", st: "Сильные стороны × Угрозы", wo: "Слабые стороны × Возможности", wt: "Слабые стороны × Угрозы",
+      recs: "Рекомендации", plan: "План действий", high: "Высокий приоритет", medium: "Средний приоритет", low: "Низкий приоритет",
+      now: "Сейчас", next: "Далее", later: "Позже", cta: "Сделайте свой SWOT", made: "Сделано в iSWOT", loading: "Загрузка…",
+      goneT: "Ссылка недоступна", goneB: "Владелец отключил эту ссылку.",
+      errT: "Не удалось загрузить анализ", errB: "Проверьте подключение и попробуйте ещё раз.", retry: "Повторить" },
+    tr: { swot: "SWOT analizi", strengths: "Güçlü yönler", weaknesses: "Zayıf yönler", opportunities: "Fırsatlar", threats: "Tehditler",
+      business: "İş", startup: "Girişim", product: "Ürün", career: "Kariyer", study: "Eğitim", personal: "Kişisel",
+      by: "Paylaşan: {name}", insight: "Yapay zekâ analizi", score: "Stratejik puan", tows: "Stratejiler",
+      so: "Güçlü yönler × Fırsatlar", st: "Güçlü yönler × Tehditler", wo: "Zayıf yönler × Fırsatlar", wt: "Zayıf yönler × Tehditler",
+      recs: "Öneriler", plan: "Eylem planı", high: "Yüksek öncelik", medium: "Orta öncelik", low: "Düşük öncelik",
+      now: "Şimdi", next: "Sonra", later: "Daha sonra", cta: "Kendi SWOT analizini yap", made: "iSWOT ile yapıldı", loading: "Yükleniyor…",
+      goneT: "Bu bağlantı kullanılamıyor", goneB: "Bu bağlantı sahibi tarafından kapatıldı.",
+      errT: "Analiz yüklenemedi", errB: "Bağlantını kontrol edip tekrar dene.", retry: "Tekrar dene" }
+  };
+  var KINDS = ["business", "startup", "product", "career", "study", "personal"];
+  var QUADS = [["strengths", "--s"], ["weaknesses", "--w"], ["opportunities", "--o"], ["threats", "--t"]];
+  var cfg = window.ISWOT_CONFIG || {};
+  var lang = pickLang(navigator.language);
+  var $ = function (id) { return document.getElementById(id); };
+
+  function pickLang(v) {
+    var base = String(v || "").toLowerCase().split(/[-_]/)[0];
+    return L[base] ? base : "en";
+  }
+  function t(key) { return L[lang][key] || L.en[key] || key; }
+  function str(v, max) {
+    if (typeof v !== "string") return "";
+    var s = v.replace(/\s+/g, " ").trim();
+    var chars = Array.from(s);
+    return chars.length > max ? chars.slice(0, max).join("") + "…" : s;
+  }
+  function strs(v, maxItems, maxLen) {
+    if (!Array.isArray(v)) return [];
+    var out = [];
+    for (var i = 0; i < v.length && out.length < maxItems; i++) { var s = str(v[i], maxLen); if (s) out.push(s); }
+    return out;
+  }
+  function objs(v, maxItems) {
+    if (!Array.isArray(v)) return [];
+    return v.filter(function (o) { return o && typeof o === "object" && !Array.isArray(o); }).slice(0, maxItems);
+  }
+  // Every piece of user content goes through textContent. No innerHTML anywhere.
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null && text !== "") n.textContent = text;
+    return n;
+  }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  function list(items) {
+    if (!items.length) return el("p", "empty", "—");
+    var ul = el("ul");
+    items.forEach(function (s) { ul.appendChild(el("li", null, s)); });
+    return ul;
+  }
+
+  function chrome() {
+    document.documentElement.lang = lang;
+    $("cta").textContent = t("cta");
+    if (typeof cfg.APP_STORE_URL === "string" && /^https:\/\/apps\.apple\.com\//.test(cfg.APP_STORE_URL)) $("cta").href = cfg.APP_STORE_URL;
+    $("made").textContent = t("made");
+  }
+
+  function showState(kind) {
+    var box = $("state");
+    box.textContent = "";
+    $("content").hidden = true;
+    box.hidden = false;
+    if (kind === "loading") {
+      add(box, el("div", "spin"), el("p", null, t("loading")));
+    } else if (kind === "gone") {
+      add(box, el("h1", null, t("goneT")), el("p", null, t("goneB")));
+      document.title = t("goneT") + " · iSWOT";
+    } else {
+      var btn = el("button", "btn", t("retry"));
+      btn.type = "button";
+      btn.addEventListener("click", load);
+      add(box, el("h1", null, t("errT")), el("p", null, t("errB")), btn);
+      document.title = t("errT") + " · iSWOT";
+    }
+  }
+
+  function slugFromUrl() {
+    var m = /\/s\/([A-Za-z0-9]{10})\/?$/.exec(location.pathname);
+    if (m) return m[1];
+    var q = new URLSearchParams(location.search).get("id");
+    return q && /^[A-Za-z0-9]{10}$/.test(q) ? q : null;
+  }
+
+  function ring(score) {
+    var NS = "http://www.w3.org/2000/svg", r = 42, c = 2 * Math.PI * r;
+    var color = score > 70 ? "var(--s)" : score > 50 ? "var(--o)" : score > 30 ? "var(--t)" : "var(--w)";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("class", "ring");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", t("score") + ": " + score + "/100");
+    function circle(stroke, dash) {
+      var n = document.createElementNS(NS, "circle");
+      n.setAttribute("cx", "50"); n.setAttribute("cy", "50"); n.setAttribute("r", String(r));
+      n.setAttribute("fill", "none"); n.setAttribute("stroke-width", "8"); n.setAttribute("style", "stroke:" + stroke);
+      if (dash) { n.setAttribute("stroke-dasharray", dash); n.setAttribute("stroke-linecap", "round"); n.setAttribute("transform", "rotate(-90 50 50)"); }
+      return n;
+    }
+    svg.appendChild(circle("var(--line)"));
+    if (score > 0) svg.appendChild(circle(color, (c * score / 100).toFixed(1) + " " + c.toFixed(1)));
+    var txt = document.createElementNS(NS, "text");
+    txt.setAttribute("x", "50"); txt.setAttribute("y", "50"); txt.setAttribute("text-anchor", "middle"); txt.setAttribute("dominant-baseline", "central");
+    txt.textContent = String(score);
+    svg.appendChild(txt);
+    return svg;
+  }
+
+  function render(data) {
+    var s = data.snapshot && typeof data.snapshot === "object" ? data.snapshot : {};
+    lang = pickLang(s.language);
+    chrome();
+    var root = $("content");
+    root.textContent = "";
+
+    var title = str(s.title, 120) || t("swot");
+    document.title = title + " · iSWOT";
+    var kind = KINDS.indexOf(s.kind) >= 0 ? s.kind : null;
+    $("kind").hidden = !kind;
+    if (kind) $("kind").textContent = t(kind);
+
+    add(root, el("h1", null, title));
+    var context = str(s.context, 500);
+    if (context) root.appendChild(el("p", "context", context));
+    var meta = [];
+    var author = str(s.author, 60);
+    if (author) meta.push(t("by").replace("{name}", author));
+    var created = new Date(data.created_at);
+    if (!isNaN(created.getTime())) {
+      try { meta.push(new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(created)); } catch (e) { /* old browser */ }
+    }
+    if (meta.length) root.appendChild(el("p", "meta", meta.join(" · ")));
+
+    var q = s.quadrants && typeof s.quadrants === "object" ? s.quadrants : {};
+    var grid = el("div", "grid");
+    QUADS.forEach(function (pair) {
+      var card = el("section", "card q");
+      card.style.setProperty("--c", "var(" + pair[1] + ")");
+      add(card, el("h3", null, t(pair[0])), list(strs(q[pair[0]], 20, 300)));
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+
+    var ins = s.insight && typeof s.insight === "object" ? s.insight : null;
+    if (ins) {
+      root.appendChild(el("h2", null, t("insight")));
+      var card = el("section", "card");
+      var head = el("div", "insight");
+      var score = Math.round(Number(ins.score));
+      if (isFinite(score)) head.appendChild(ring(Math.max(0, Math.min(100, score))));
+      add(head, add(el("div"), el("div", "sub", t("score")), el("div", "label", str(ins.score_label, 60))));
+      add(card, head, el("p", "summary", str(ins.summary, 1200)));
+      root.appendChild(card);
+
+      var tw = ins.tows && typeof ins.tows === "object" ? ins.tows : {};
+      var cells = ["so", "st", "wo", "wt"].map(function (k) { return [k, strs(tw[k], 5, 400)]; }).filter(function (c) { return c[1].length; });
+      if (cells.length) {
+        root.appendChild(el("h2", null, t("tows")));
+        var tg = el("div", "grid tows");
+        tg.style.marginTop = "0";
+        cells.forEach(function (c) { tg.appendChild(add(el("section", "card"), el("h3", null, t(c[0])), list(c[1]))); });
+        root.appendChild(tg);
+      }
+
+      var recs = objs(ins.recommendations, 8);
+      if (recs.length) {
+        root.appendChild(el("h2", null, t("recs")));
+        recs.forEach(function (r) {
+          var rt = str(r.title, 160);
+          if (!rt) return;
+          var tags = el("div", "tags");
+          var pr = ["high", "medium", "low"].indexOf(r.priority) >= 0 ? r.priority : null;
+          var hz = ["now", "next", "later"].indexOf(r.horizon) >= 0 ? r.horizon : null;
+          if (pr) tags.appendChild(el("span", "tag " + pr, t(pr)));
+          if (hz) tags.appendChild(el("span", "tag", t(hz)));
+          root.appendChild(add(el("section", "card rec"), el("h3", null, rt), str(r.detail, 800) ? el("p", null, str(r.detail, 800)) : null, tags.childNodes.length ? tags : null));
+        });
+      }
+
+      var steps = objs(ins.action_plan, 10);
+      if (steps.length) {
+        root.appendChild(el("h2", null, t("plan")));
+        var ol = el("ol", "plan card");
+        steps.forEach(function (p) {
+          var st = str(p.step, 160);
+          if (!st) return;
+          var when = str(p.timeframe, 40);
+          ol.appendChild(add(el("li", "step"), when ? el("div", "when", when) : null, el("h3", null, st), str(p.detail, 600) ? el("p", null, str(p.detail, 600)) : null));
+        });
+        root.appendChild(ol);
+      }
+    }
+
+    $("state").hidden = true;
+    root.hidden = false;
+  }
+
+  function load() {
+    chrome();
+    var slug = slugFromUrl();
+    if (!slug) { showState("gone"); return; }
+    var url = typeof cfg.SUPABASE_URL === "string" ? cfg.SUPABASE_URL.replace(/\/+$/, "") : "";
+    var key = typeof cfg.SUPABASE_ANON_KEY === "string" ? cfg.SUPABASE_ANON_KEY : "";
+    if (!/^https:\/\//.test(url) || !key || /^YOUR_/.test(key)) { console.warn("iSWOT: fill in /s/config.js"); showState("error"); return; }
+    showState("loading");
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(url + "/rest/v1/rpc/get_shared_analysis", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": key, "Authorization": "Bearer " + key },
+      body: JSON.stringify({ p_slug: slug }),
+      signal: ctrl ? ctrl.signal : undefined,
+      credentials: "omit",
+      cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("http_" + res.status);
+      return res.json();
+    }).then(function (data) {
+      clearTimeout(timer);
+      if (!data || typeof data !== "object" || !data.snapshot) showState("gone"); else render(data);
+    }).catch(function () {
+      clearTimeout(timer);
+      showState("error");
+    });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

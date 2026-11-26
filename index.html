@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
+<title>iSWOT</title>
+<link rel="icon" href="./icon.png">
+<style>
+:root{--paper:#F6F5F2;--card:#FFFFFF;--ink:#121316;--ink2:#55575E;--ink3:#8A8C92;--line:#E4E2DC;
+--s:#23925A;--w:#D9472F;--o:#2C68DB;--t:#C27A00;
+--serif:"New York",ui-serif,Georgia,"Times New Roman",serif;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0F1012;--card:#18191C;--ink:#F2F2F0;--ink2:#A6A9B0;--ink3:#71747B;--line:#2A2B30;
+--s:#4CC67F;--w:#FF6E58;--o:#6198FF;--t:#F2AE40;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 17px var(--serif)}
+.langs{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.langs button{font:600 13px var(--sans);color:var(--ink2);background:none;border:0;border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.langs button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+h1{font:700 clamp(32px,6vw,44px)/1.15 var(--serif);margin:0 0 8px;text-wrap:balance;letter-spacing:-.01em}
+.updated{color:var(--ink3);font-size:14px;margin:0 0 28px}
+.intro{font-size:19px;color:var(--ink2);margin:0 0 36px;text-wrap:pretty}
+nav.toc{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 20px;margin:0 0 40px}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+@media (max-width:560px){nav.toc ol{columns:1}}
+nav.toc li{margin:4px 0;break-inside:avoid}
+nav.toc a{color:var(--ink);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section{margin:0 0 34px;scroll-margin-top:16px}
+h2{font:700 23px/1.3 var(--serif);margin:0 0 10px;display:flex;align-items:baseline;gap:10px;text-wrap:balance}
+h2 .n{font:600 13px var(--sans);color:var(--ink3);min-width:22px}
+p{margin:0 0 12px;text-wrap:pretty}
+ul{margin:0 0 12px;padding-left:22px}
+li{margin:6px 0;text-wrap:pretty}
+li::marker{color:var(--ink3)}
+a{color:var(--o)}
+.foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ink2);font-size:15px}
+.foot a{color:var(--ink)}
+article[hidden]{display:none}
+.mark{width:28px;height:28px}
+.cards{display:grid;gap:12px;margin-top:28px}
+.card{display:block;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.card strong{font:700 20px var(--serif);display:block;margin-bottom:4px}
+.card span{color:var(--ink2);font-size:15px}
+.card:hover{border-color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M48 48 L48 8 A40 40 0 0 0 8 48 Z" fill="var(--s)"/>
+<path d="M52 48 L92 48 A40 40 0 0 0 52 8 Z" fill="var(--w)"/>
+<path d="M46 56 L6 56 A40 40 0 0 0 46 96 Z" fill="var(--o)"/>
+<path d="M52 52 L52 92 A40 40 0 0 0 92 52 Z" fill="var(--t)"/>
+</svg>iSWOT</a><div class="langs" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="false" lang="en">English</button><button type="button" data-l="az" aria-pressed="false" lang="az">Azərbaycanca</button><button type="button" data-l="ru" aria-pressed="false" lang="ru">Русский</button><button type="button" data-l="tr" aria-pressed="false" lang="tr">Türkçe</button></div></header>
+<main><article lang="en" data-title="iSWOT" hidden><h1>Think it through. Then act.</h1><p class="intro">Map any decision in four parts and get a plan you can act on this week.</p><div class="cards"><a class="card" href="privacy/?lang=en"><strong>Privacy Policy</strong><span>Last updated: 26 November 2026</span></a><a class="card" href="terms/?lang=en"><strong>Terms of Use</strong><span>Last updated: 26 November 2026</span></a><a class="card" href="mailto:abbas3liyev@gmail.com"><strong>Contact</strong><span>abbas3liyev@gmail.com</span></a></div></article><article lang="az" data-title="iSWOT" hidden><h1>Düşünün. Sonra hərəkət edin.</h1><p class="intro">İstənilən qərarı dörd hissəyə bölün və bu həftə icra edə biləcəyiniz plan əldə edin.</p><div class="cards"><a class="card" href="privacy/?lang=az"><strong>Məxfilik Siyasəti</strong><span>Son yenilənmə: 26 noyabr 2026</span></a><a class="card" href="terms/?lang=az"><strong>İstifadə Şərtləri</strong><span>Son yenilənmə: 26 noyabr 2026</span></a><a class="card" href="mailto:abbas3liyev@gmail.com"><strong>Əlaqə</strong><span>abbas3liyev@gmail.com</span></a></div></article><article lang="ru" data-title="iSWOT" hidden><h1>Обдумайте. Затем действуйте.</h1><p class="intro">Разложите любое решение на четыре части и получите план, который можно начать на этой неделе.</p><div class="cards"><a class="card" href="privacy/?lang=ru"><strong>Политика конфиденциальности</strong><span>Последнее обновление: 26 ноября 2026 г.</span></a><a class="card" href="terms/?lang=ru"><strong>Условия использования</strong><span>Последнее обновление: 26 ноября 2026 г.</span></a><a class="card" href="mailto:abbas3liyev@gmail.com"><strong>Контакты</strong><span>abbas3liyev@gmail.com</span></a></div></article><article lang="tr" data-title="iSWOT" hidden><h1>Önce düşünün. Sonra harekete geçin.</h1><p class="intro">Her kararı dört parçaya ayırın ve bu hafta uygulayabileceğiniz bir plan alın.</p><div class="cards"><a class="card" href="privacy/?lang=tr"><strong>Gizlilik Politikası</strong><span>Son güncelleme: 26 Kasım 2026</span></a><a class="card" href="terms/?lang=tr"><strong>Kullanım Koşulları</strong><span>Son güncelleme: 26 Kasım 2026</span></a><a class="card" href="mailto:abbas3liyev@gmail.com"><strong>İletişim</strong><span>abbas3liyev@gmail.com</span></a></div></article></main>
+</div>
+<script>
+(function(){
+  var langs=["en", "az", "ru", "tr"], q=new URLSearchParams(location.search).get('lang');
+  var pick=q&&langs.indexOf(q)>-1?q:(navigator.languages||[navigator.language||'en']).map(function(l){return l.slice(0,2)}).filter(function(l){return langs.indexOf(l)>-1})[0]||'en';
+  function show(l){
+    document.querySelectorAll('article[lang]').forEach(function(a){a.hidden=a.lang!==l});
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+    document.documentElement.lang=l;
+    var a=document.querySelector('article[lang="'+l+'"]'); if(a&&a.dataset.title) document.title=a.dataset.title;
+    try{var u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+  }
+  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.l)})});
+  show(pick);
+})();
+</script>
+</body>
+</html>
